@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>わたしのふるさと タインホア（ベトナム）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#D8232A;
+    --red-dark:#A9151B;
+    --yellow:#FFCD00;
+    --sea:#0FB5D6;
+    --sea-deep:#0A7FA8;
+    --ink:#17324D;
+    --ink-soft:#4B6480;
+    --cream:#FFF8EC;
+    --sand:#FFE9C4;
+    --leaf:#2FA96B;
+    --shadow:0 18px 45px rgba(23,50,77,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Maru Gothic Pro","Yu Gothic","Meiryo",sans-serif;
+    background:#0E2A45;
+    color:var(--ink);
+    overflow:hidden;
+  }
+
+  /* ---------- deck ---------- */
+  .deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    padding:clamp(18px,4vh,54px) clamp(20px,5vw,80px) clamp(74px,10vh,110px);
+    opacity:0;visibility:hidden;transform:scale(.97);
+    transition:opacity .45s ease,transform .45s ease,visibility .45s;
+    background:var(--cream);
+  }
+  .slide.active{opacity:1;visibility:visible;transform:scale(1)}
+
+  /* subtle deco */
+  .slide::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(15,181,214,.10) 0 22%, transparent 23%),
+      radial-gradient(circle at 88% 84%, rgba(216,35,42,.09) 0 26%, transparent 27%);
+  }
+  .inner{position:relative;width:min(1180px,100%);max-height:100%;display:flex;flex-direction:column;gap:clamp(14px,2.6vh,30px)}
+
+  /* ---------- typography ---------- */
+  h1{font-size:clamp(34px,min(6.4vw,11vh),86px);line-height:1.18;font-weight:900;letter-spacing:.02em}
+  h2{font-size:clamp(26px,min(4.2vw,7vh),54px);font-weight:900;line-height:1.2}
+  .lead{font-size:clamp(17px,min(2.1vw,3.6vh),27px);line-height:1.75;font-weight:700;color:var(--ink-soft)}
+  p,li{font-size:clamp(17px,min(2.15vw,3.7vh),28px);line-height:1.7;font-weight:700}
+  ruby rt{font-size:.45em;font-weight:700;color:var(--ink-soft)}
+
+  /* ---------- title slide ---------- */
+  .slide.title{
+    background:linear-gradient(160deg,#D8232A 0%,#C0161D 55%,#8E1016 100%);
+    color:#fff;
+  }
+  .slide.title::before{
+    background:
+      radial-gradient(circle at 14% 20%, rgba(255,205,0,.22) 0 20%, transparent 21%),
+      radial-gradient(circle at 86% 80%, rgba(255,255,255,.12) 0 24%, transparent 25%);
+  }
+  .flag-star{
+    position:absolute;top:clamp(16px,4vh,40px);left:clamp(16px,4vw,46px);
+    width:clamp(52px,7vw,96px);aspect-ratio:1;display:grid;place-items:center;
+    background:var(--red);border:3px solid rgba(255,255,255,.7);border-radius:14px;
+    box-shadow:0 8px 22px rgba(0,0,0,.25);
+    font-size:clamp(28px,4vw,52px);line-height:1;
+  }
+  .title .kicker{
+    align-self:flex-start;background:var(--yellow);color:#5A3B00;
+    font-size:clamp(15px,1.8vw,23px);font-weight:900;
+    padding:.4em 1em;border-radius:999px;
+  }
+  .title h1{color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.18)}
+  .title h1 .big{display:block;font-size:clamp(46px,9vw,124px);color:var(--yellow);letter-spacing:.03em}
+  .title .sub{font-size:clamp(18px,2.4vw,32px);font-weight:700;color:#FFE9B8;line-height:1.7}
+  .title .name{
+    align-self:flex-start;background:rgba(255,255,255,.16);
+    border:2px dashed rgba(255,255,255,.55);border-radius:16px;
+    padding:.55em 1.1em;font-size:clamp(15px,1.9vw,24px);font-weight:700;color:#fff;
+  }
+  .waves{position:absolute;left:0;right:0;bottom:0;height:clamp(60px,12vh,130px);opacity:.55;pointer-events:none}
+
+  /* ---------- section head ---------- */
+  .head{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}
+  .head .num{
+    flex:none;width:clamp(44px,5vw,66px);aspect-ratio:1;border-radius:50%;
+    display:grid;place-items:center;font-weight:900;
+    font-size:clamp(20px,2.6vw,34px);color:#fff;background:var(--red);
+    box-shadow:0 6px 0 var(--red-dark);
+  }
+  .head h2 span{color:var(--sea-deep)}
+  .rule{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--yellow),var(--red) 45%,var(--sea));width:100%}
+
+  /* ---------- generic card ---------- */
+  .card{
+    background:#fff;border-radius:22px;padding:clamp(16px,2.4vw,30px);
+    box-shadow:var(--shadow);border:3px solid rgba(23,50,77,.08);
+  }
+  .grid-2{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(14px,2.4vw,28px);align-items:stretch;min-height:0}
+  .grid-2>*{min-height:0}
+  @media (max-width:820px){.grid-2{grid-template-columns:1fr}}
+
+  ul.bullets{list-style:none;display:flex;flex-direction:column;gap:clamp(8px,1.5vh,16px)}
+  ul.bullets li{
+    position:relative;padding-left:1.5em;
+    background:#fff;border:3px solid rgba(23,50,77,.08);border-radius:18px;
+    padding:.5em .9em .5em 1.7em;box-shadow:0 8px 20px rgba(23,50,77,.08);
+  }
+  ul.bullets li::before{
+    content:"";position:absolute;left:.62em;top:.72em;width:.62em;height:.62em;
+    border-radius:50%;background:var(--yellow);border:3px solid var(--red);
+  }
+  ul.bullets li b{color:var(--red-dark)}
+
+  /* ---------- map ---------- */
+  .map-card{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .map-real{position:relative;line-height:0}
+  .map-real img{
+    height:clamp(230px,44vh,450px);width:auto;max-width:100%;display:block;
+    background:#fff;border-radius:16px;box-shadow:0 10px 26px rgba(23,50,77,.16);
+    border:3px solid rgba(23,50,77,.08);
+  }
+  .m-dot{
+    position:absolute;width:clamp(9px,1.1vw,14px);aspect-ratio:1;border-radius:50%;
+    transform:translate(-50%,-50%);border:2px solid #fff;
+    box-shadow:0 0 0 2px rgba(23,50,77,.45);
+  }
+  .m-dot-hanoi{left:47.6%;top:18.6%;background:#17324D}
+  .m-dot-th{left:43%;top:24.7%;background:#D8232A;box-shadow:0 0 0 3px rgba(216,35,42,.45)}
+  .m-lbl{
+    position:absolute;line-height:1.15;font-weight:900;white-space:nowrap;
+    font-size:clamp(11px,1.35vw,17px);
+  }
+  .m-lbl-hanoi{
+    right:55%;top:5.5%;text-align:right;color:#17324D;
+    background:rgba(255,255,255,.92);padding:.25em .6em;border-radius:999px;
+    border:2px solid rgba(23,50,77,.25);
+  }
+  .m-lbl-hanoi em{display:block;font-style:normal;font-size:.72em;color:var(--ink-soft)}
+  .m-lbl-th{
+    left:50.5%;top:19.7%;color:#8E1016;background:#FFCD00;
+    padding:.35em .85em;border-radius:999px;border:3px solid #D8232A;
+    box-shadow:0 5px 14px rgba(216,35,42,.35);
+  }
+  .m-lbl-th::before{
+    content:"";position:absolute;left:-.7em;top:50%;width:.7em;height:3px;
+    background:#D8232A;transform:translateY(-50%);
+  }
+  .credits{
+    margin-top:.9em;text-align:center;font-size:clamp(10px,1.15vw,14px);
+    font-weight:700;color:rgba(255,255,255,.72);letter-spacing:.02em;
+  }
+  .map-caption{font-size:clamp(13px,1.5vw,18px);font-weight:700;color:var(--ink-soft);text-align:center}
+  .map-caption b{color:var(--red-dark)}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,20px)}
+  .stat{background:#fff;border-radius:20px;padding:clamp(12px,2vw,22px);text-align:center;
+    box-shadow:var(--shadow);border:3px solid rgba(23,50,77,.08)}
+  .stat .v{font-size:clamp(24px,3.4vw,44px);font-weight:900;color:var(--red);line-height:1.2}
+  .stat .k{font-size:clamp(13px,1.6vw,19px);font-weight:700;color:var(--ink-soft);margin-top:.2em}
+
+  /* ---------- beach slide ---------- */
+  .slide.beach{background:linear-gradient(180deg,#EAF8FD 0%,#DFF3FB 55%,#FFF6E4 100%)}
+  .photo{
+    position:relative;min-height:clamp(210px,34vh,380px);border-radius:24px;overflow:hidden;
+    box-shadow:var(--shadow);border:6px solid #fff;background:#cfeaf5;
+    align-self:stretch;
+  }
+  .photo img,.photo .ph-illust{
+    position:absolute;inset:0;width:100%;height:100%;
+  }
+  .photo img{object-fit:cover;z-index:2;display:block}
+  .photo .ph-illust{z-index:1}
+  .photo .tag{
+    position:absolute;left:14px;bottom:14px;z-index:3;
+    background:rgba(216,35,42,.94);color:#fff;font-weight:900;
+    padding:.4em 1em;border-radius:999px;font-size:clamp(13px,1.7vw,20px);
+    box-shadow:0 6px 16px rgba(0,0,0,.25);
+  }
+  .photo .badge{
+    position:absolute;right:14px;top:14px;z-index:3;
+    background:rgba(255,255,255,.94);
+    color:var(--sea-deep);font-weight:900;padding:.35em .9em;border-radius:999px;
+    font-size:clamp(12px,1.5vw,18px);border:2px solid var(--sea);
+  }
+
+  /* ---------- food ---------- */
+  .foods{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,22px)}
+  @media (max-width:820px){.foods{grid-template-columns:1fr}}
+  .food{background:#fff;border-radius:22px;padding:clamp(14px,2vw,24px);
+    box-shadow:var(--shadow);border:3px solid rgba(23,50,77,.08);
+    display:flex;flex-direction:column;gap:.5em}
+  .food .emoji{font-size:clamp(30px,4vw,54px);line-height:1}
+  .food .food-img{
+    width:100%;aspect-ratio:16/9;object-fit:cover;display:block;
+    border-radius:14px;border:3px solid rgba(23,50,77,.08);
+    margin-bottom:.35em;background:#EEF4F8;
+  }
+  .food .jp{font-size:clamp(17px,2.1vw,27px);font-weight:900;color:var(--red-dark)}
+  .food .vn{font-size:clamp(12px,1.4vw,16px);font-weight:700;color:var(--sea-deep);letter-spacing:.04em}
+  .food .desc{font-size:clamp(14px,1.7vw,21px);font-weight:700;color:var(--ink-soft);line-height:1.6}
+
+  /* ---------- closing ---------- */
+  .slide.closing{background:linear-gradient(160deg,#0FB5D6 0%,#0A7FA8 55%,#0A5E7E 100%);color:#fff}
+  .slide.closing::before{
+    background:
+      radial-gradient(circle at 15% 80%, rgba(255,205,0,.22) 0 22%, transparent 23%),
+      radial-gradient(circle at 88% 16%, rgba(255,255,255,.14) 0 24%, transparent 25%);
+  }
+  .closing h2{color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+  .closing .lead{color:#E8F7FD}
+  .closing .card{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(3px)}
+  .closing ul.bullets li{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:#fff;box-shadow:none}
+  .closing ul.bullets li::before{background:var(--yellow);border-color:#fff}
+  .thanks{font-size:clamp(30px,5.4vw,72px);font-weight:900;color:var(--yellow);text-shadow:0 4px 0 rgba(0,0,0,.2);text-align:center}
+
+  /* ---------- chrome ---------- */
+  .hud{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    display:flex;align-items:center;gap:14px;
+    padding:12px clamp(14px,4vw,40px);
+    background:linear-gradient(0deg,rgba(9,26,43,.92),rgba(9,26,43,0));
+  }
+  .hud .title-mini{color:#fff;font-size:clamp(11px,1.4vw,15px);font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dots{display:flex;gap:8px;margin-left:auto}
+  .dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35);border:0;cursor:pointer;padding:0;transition:.25s}
+  .dot.on{background:var(--yellow);transform:scale(1.35)}
+  .counter{color:#fff;font-weight:900;font-size:clamp(12px,1.5vw,16px);min-width:46px;text-align:right}
+  .nav-btn{
+    width:clamp(40px,5vw,52px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;
+    background:var(--red);color:#fff;font-size:clamp(18px,2.4vw,26px);font-weight:900;
+    box-shadow:0 6px 0 var(--red-dark);transition:.15s;
+  }
+  .nav-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red-dark)}
+  .nav-btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:0 6px 0 var(--red-dark)}
+  .progress{position:fixed;top:0;left:0;height:6px;background:var(--yellow);z-index:30;transition:width .4s ease;box-shadow:0 0 10px rgba(255,205,0,.6)}
+  .hint{position:fixed;top:14px;right:16px;z-index:20;color:rgba(255,255,255,.75);font-size:12px;font-weight:700;background:rgba(9,26,43,.45);padding:5px 12px;border-radius:999px}
+
+  @media print{
+    body{overflow:visible;background:#fff}
+    .deck{height:auto}
+    .slide{position:relative;opacity:1;visibility:visible;transform:none;width:100%;height:100vh;page-break-after:always}
+    .hud,.progress,.hint{display:none}
+    @page{size:landscape;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" style="width:16.6%"></div>
+<div class="hint">← → で ゆいかえ</div>
+
+<div class="deck" id="deck">
+
+  <!-- 1. タイトル -->
+  <section class="slide title active">
+    <div class="flag-star">★</div>
+    <div class="inner" style="text-align:left">
+      <span class="kicker">ベトナム みょうけん しょうかい</span>
+      <h1>わたしの ふるさと<span class="big">タインホア</span></h1>
+      <p class="sub">Thanh Hóa ／ タインホア<br>うみと ごちそうと、おもしろい 歴史の みょうけん</p>
+      <div class="name">レーカムトゥ　3年2組</div>
+    </div>
+    <svg class="waves" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,70 C150,20 300,120 450,70 C600,20 750,120 900,70 C1050,20 1150,100 1200,70 L1200,140 L0,140 Z" fill="rgba(255,255,255,.35)"/>
+      <path d="M0,95 C150,55 300,140 450,95 C600,55 750,140 900,95 C1050,55 1150,125 1200,95 L1200,140 L0,140 Z" fill="rgba(255,255,255,.55)"/>
+    </svg>
+  </section>
+
+  <!-- 2. 場所 -->
+  <section class="slide">
+    <div class="inner">
+      <div class="head"><div class="num">1</div><h2>タインホアは <span>どこに</span> あるの？</h2></div>
+      <div class="rule"></div>
+      <div class="grid-2">
+        <ul class="bullets">
+          <li>ベトナムの <b>中央ぶ</b>の、<b>うみに つづく</b> みょうけんです。</li>
+          <li>首都 <b>ハノイ</b>から、お車で <b>およそ 2時間</b>。</li>
+          <li>日本から行くと、<b>およそ 10時間</b> かかります。</li>
+        </ul>
+        <div class="card map-card">
+          <div class="map-real">
+            <img src="assets/vietnam-map.svg" alt="ベトナムの地図。中央ぶの 赤い ところが タインホアみょうけん">
+            <span class="m-dot m-dot-hanoi"></span>
+            <span class="m-lbl m-lbl-hanoi">ハノイ<em>首都</em></span>
+            <span class="m-dot m-dot-th"></span>
+            <span class="m-lbl m-lbl-th">タインホア</span>
+          </div>
+          <div class="map-caption">赤（あか）の ところが <b>タインホアみょうけん</b> です</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. どんなみょうけん -->
+  <section class="slide">
+    <div class="inner">
+      <div class="head"><div class="num">2</div><h2>タインホアって <span>どんな</span> みょうけん？</h2></div>
+      <div class="rule"></div>
+      <div class="stats">
+        <div class="stat"><div class="v">1万2500㎢</div><div class="k">面積（めんせき）＝東京都の 5.5ばい</div></div>
+        <div class="stat"><div class="v">およそ 400万人</div><div class="k">人口（じんこう）＝横浜市より おおきい</div></div>
+        <div class="stat"><div class="v">100 kmあまり</div><div class="k">うみに つづく はま（海岸線）</div></div>
+        <div class="stat"><div class="v">2000ねん</div><div class="k">つづく 歴史（れきし）の もの</div></div>
+      </div>
+      <ul class="bullets">
+        <li>お米づくりが 大切な <b>「米の くに」</b>の 中央に あります。</li>
+        <li>大きな <b>マ川（マーファン）</b>が ながれ、<b>山と 森</b>も たくさん。</li>
+        <li>むかしの <b>王さまの 墓（はか）「ラムキン」</b>が のこっています。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. サムソンビーチ -->
+  <section class="slide beach">
+    <div class="inner">
+      <div class="head"><div class="num">3</div><h2>人気の リゾート、<span>サムソンビーチ</span></h2></div>
+      <div class="rule"></div>
+      <div class="grid-2">
+        <div class="photo">
+          <svg class="ph-illust" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="サムソンビーチの きれいな ホテルと ビルの イラスト">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8FD5FA"/><stop offset="1" stop-color="#E9F8FF"/>
+              </linearGradient>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1B93CC"/><stop offset="1" stop-color="#5FC9EA"/>
+              </linearGradient>
+              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6FC0E6"/><stop offset="1" stop-color="#CDEEFC"/>
+              </linearGradient>
+              <pattern id="win" width="19" height="27" patternUnits="userSpaceOnUse">
+                <rect x="3" y="6" width="12" height="14" rx="2.5" fill="#7FC4E8" opacity=".9"/>
+              </pattern>
+              <pattern id="win2" width="16" height="22" patternUnits="userSpaceOnUse">
+                <rect x="3" y="5" width="10" height="11" rx="2" fill="#9AD4F0" opacity=".9"/>
+              </pattern>
+            </defs>
+
+            <!-- そら -->
+            <rect width="800" height="500" fill="url(#sky)"/>
+            <circle cx="690" cy="76" r="40" fill="#FFE27A"/>
+            <circle cx="690" cy="76" r="60" fill="#FFE27A" opacity=".35"/>
+            <g fill="#FFFFFF" opacity=".92">
+              <ellipse cx="130" cy="86" rx="72" ry="26"/>
+              <ellipse cx="196" cy="74" rx="48" ry="21"/>
+              <ellipse cx="84" cy="72" rx="38" ry="17"/>
+              <ellipse cx="470" cy="54" rx="54" ry="19"/>
+              <ellipse cx="520" cy="46" rx="34" ry="14"/>
+            </g>
+
+            <!-- はなれた はやし -->
+            <path d="M0,318 C50,286 120,284 190,314 L190,392 L0,392 Z" fill="#9FD9B4"/>
+            <path d="M0,342 C60,318 130,320 200,346 L200,392 L0,392 Z" fill="#79C79A"/>
+
+            <!-- うみ（右） -->
+            <rect x="556" y="300" width="244" height="92" fill="url(#sea)"/>
+            <path d="M556,300 H800" stroke="#FFFFFF" stroke-width="3" opacity=".75"/>
+            <g stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7">
+              <path d="M596,326 q22,-9 44,0 t44,0"/>
+              <path d="M660,350 q22,-9 44,0 t44,0"/>
+              <path d="M584,366 q20,-8 40,0 t40,0"/>
+            </g>
+            <!-- ぼート -->
+            <g fill="#FFFFFF">
+              <path d="M636,316 l16,0 l-4,9 l-9,0 z"/>
+              <path d="M644,316 l0,-14 l11,14 z" fill="#D8232A"/>
+              <path d="M726,336 l13,0 l-3,7 l-8,0 z"/>
+              <path d="M732,336 l0,-11 l9,11 z" fill="#FFCD00"/>
+            </g>
+
+            <!-- まだらの つち -->
+            <rect x="0" y="386" width="800" height="114" fill="#FCE9BE"/>
+            <rect x="0" y="386" width="800" height="16" fill="#F0D6A0"/>
+
+            <!-- モダンな ビル（うみべの ホテル） -->
+            <g>
+              <!-- A -->
+              <rect x="56" y="188" width="74" height="204" rx="7" fill="#F8FBFE" stroke="#D5E3EE" stroke-width="3"/>
+              <rect x="66" y="204" width="54" height="176" fill="url(#win)"/>
+              <!-- B -->
+              <rect x="138" y="246" width="62" height="146" rx="6" fill="#FFFFFF" stroke="#D5E3EE" stroke-width="3"/>
+              <rect x="147" y="258" width="44" height="124" fill="url(#win2)"/>
+              <!-- C：たかい メインタワー -->
+              <rect x="208" y="92" width="86" height="300" rx="8" fill="#FAFDFF" stroke="#CFE0EC" stroke-width="3"/>
+              <rect x="220" y="106" width="62" height="276" fill="url(#glass)"/>
+              <rect x="220" y="106" width="62" height="276" fill="url(#win)"/>
+              <rect x="243" y="60" width="6" height="34" fill="#9AB4C6"/>
+              <circle cx="246" cy="56" r="6" fill="#D8232A"/>
+              <!-- D -->
+              <rect x="302" y="196" width="56" height="196" rx="6" fill="#FFFFFF" stroke="#D5E3EE" stroke-width="3"/>
+              <rect x="311" y="208" width="38" height="176" fill="url(#win2)"/>
+              <!-- E：くるぶ型 -->
+              <path d="M366,392 L366,178 C366,150 396,132 424,138 C448,143 460,166 460,192 L460,392 Z"
+                    fill="#F6FBFE" stroke="#CFE0EC" stroke-width="3"/>
+              <path d="M378,392 L378,190 C378,168 398,154 420,158 C438,162 448,180 448,200 L448,392 Z" fill="url(#glass)"/>
+              <path d="M378,392 L378,190 C378,168 398,154 420,158 C438,162 448,180 448,200 L448,392 Z" fill="url(#win)"/>
+              <!-- F -->
+              <rect x="468" y="226" width="64" height="166" rx="6" fill="#FFFFFF" stroke="#D5E3EE" stroke-width="3"/>
+              <rect x="477" y="238" width="46" height="146" fill="url(#win)"/>
+              <!-- G：うみべの いってきホテル -->
+              <rect x="540" y="278" width="78" height="114" rx="8" fill="#FFFDF7" stroke="#D5E3EE" stroke-width="3"/>
+              <rect x="550" y="292" width="58" height="88" fill="url(#win2)"/>
+              <rect x="536" y="270" width="86" height="12" rx="6" fill="#FFCD00"/>
+              <!-- うみべの まわりみち -->
+              <rect x="40" y="384" width="596" height="12" rx="6" fill="#E7EDF3"/>
+            </g>
+
+            <!-- ヤシのき -->
+            <g>
+              <path d="M664,392 q10,-46 4,-84" stroke="#9A7448" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <g fill="#2FA96B">
+                <path d="M668,306 q-36,-18 -58,4 q32,-8 56,8 z"/>
+                <path d="M668,306 q36,-18 58,4 q-32,-8 -56,8 z"/>
+                <path d="M668,306 q-26,-32 -56,-30 q28,14 54,36 z"/>
+                <path d="M668,306 q26,-32 56,-30 q-28,14 -54,36 z"/>
+                <path d="M668,306 q-6,-36 8,-50 q10,24 2,50 z"/>
+              </g>
+              <circle cx="664" cy="312" r="5" fill="#8A6A3F"/>
+              <circle cx="674" cy="316" r="5" fill="#8A6A3F"/>
+            </g>
+            <g>
+              <path d="M744,392 q8,-34 3,-62" stroke="#9A7448" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <g fill="#35B877">
+                <path d="M747,330 q-30,-14 -48,4 q27,-7 46,6 z"/>
+                <path d="M747,330 q30,-14 48,4 q-27,-7 -46,6 z"/>
+                <path d="M747,330 q-20,-26 -46,-24 q22,12 44,30 z"/>
+                <path d="M747,330 q20,-26 46,-24 q-22,12 -44,30 z"/>
+              </g>
+            </g>
+
+            <!-- おさんぽの ひと -->
+            <g>
+              <circle cx="300" cy="436" r="9" fill="#FFCD00"/><rect x="292" y="446" width="16" height="30" rx="7" fill="#D8232A"/>
+              <circle cx="336" cy="442" r="7" fill="#F2C9A0"/><rect x="329" y="450" width="14" height="24" rx="6" fill="#0FB5D6"/>
+              <circle cx="470" cy="452" r="8" fill="#F2C9A0"/><rect x="463" y="461" width="15" height="26" rx="6" fill="#2FA96B"/>
+            </g>
+            <!-- すなほこ -->
+            <g fill="#EBCF9A">
+              <ellipse cx="120" cy="452" rx="26" ry="7"/><ellipse cx="620" cy="470" rx="34" ry="8"/>
+              <ellipse cx="720" cy="440" rx="20" ry="6"/><ellipse cx="200" cy="482" rx="30" ry="7"/>
+            </g>
+          </svg>
+          <img src="assets/sam-son-beach.jpg" alt="サムソンビーチと うみべに つづく ホテル・ビル"
+               onerror="this.remove()">
+          <span class="badge">Sầm Sơn · Thanh Hóa</span>
+          <span class="tag">きれいな ビーチと、あたらしい ビル</span>
+        </div>
+        <ul class="bullets">
+          <li>ベトナムで <b>いちばん 人気</b>の 海水浴場（かいすいぎゅくじょう）の ひとつ。</li>
+          <li><b>白い 砂</b>と <b>あたたかい うみ</b>。なみも おだやかで あそびやすい。</li>
+          <li>あたらしく できあがった <b>きれいな ホテルや ビル</b>が うみべに つづいています。</li>
+          <li>あさの うちには、<b>新鮮な 魚</b>が たくさん とれ、みんなが たべに きます。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ごちそう -->
+  <section class="slide">
+    <div class="inner">
+      <div class="head"><div class="num">4</div><h2>タインホアの <span>おいしい</span> ごちそう</h2></div>
+      <div class="rule"></div>
+      <div class="foods">
+        <div class="food">
+          <img class="food-img" src="assets/food-nem-chua.jpg" alt="ネムチュア。葉っぱで くるんだ 豚肉の おやつ">
+          <div class="jp">ネムチュア</div>
+          <div class="vn">Nem chua</div>
+          <div class="desc">お葉っぱで くるんだ、酸っぱくて おいしい 豚肉の おやつ。</div>
+        </div>
+        <div class="food">
+          <img class="food-img" src="assets/food-banh-gai.webp" alt="バンガイ。黒い おもち">
+          <div class="jp">バンガイ おもち</div>
+          <div class="vn">Bánh gai</div>
+          <div class="desc">黒い おもちに あんこが 入った、ふわふわの 甘い おやつ。</div>
+        </div>
+        <div class="food">
+          <img class="food-img" src="assets/food-banh-cuon.jpg" alt="バンクオン。ふわふわの おもち">
+          <div class="jp">バンクオン</div>
+          <div class="vn">Bánh cuốn</div>
+          <div class="desc">ふわふわの 薄い おもちに、豚肉と きのこを つつんだ おやつ。</div>
+        </div>
+      </div>
+      <ul class="bullets">
+        <li>どの お食べものも、<b>「新鮮（しんせんな）」</b>と <b>「さっぱり」</b>が キモです。</li>
+        <li>あさの マーケットで、<b>できたて</b>を たべるのが いちばん おいしい らしいです！</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. まとめ -->
+  <section class="slide closing">
+    <div class="inner">
+      <div class="head"><div class="num">5</div><h2>まとめ</h2></div>
+      <div class="rule"></div>
+      <ul class="bullets">
+        <li>タインホアは、<b>うみ・山・ごちそう・歴史</b>が ごっている みょうけんです。</li>
+        <li>サムソンビーチには、<b>あたたかくて きれいな うみ</b>と あたらしい ホテルが あります。</li>
+        <li>ぜひとも みんなで、<b>タインホアに あそびに きてくれ</b>てね！</li>
+      </ul>
+      <div class="card" style="text-align:center">
+        <div class="thanks">ご清聴ありがとうございました！</div>
+      </div>
+      <p class="credits">写真：とうじゅうしゃ ていこう ／ 地図：Wikimedia Commons</p>
+    </div>
+    <svg class="waves" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,70 C150,20 300,120 450,70 C600,20 750,120 900,70 C1050,20 1150,100 1200,70 L1200,140 L0,140 Z" fill="rgba(255,255,255,.25)"/>
+      <path d="M0,95 C150,55 300,140 450,95 C600,55 750,140 900,95 C1050,55 1150,125 1200,95 L1200,140 L0,140 Z" fill="rgba(255,255,255,.45)"/>
+    </svg>
+  </section>
+
+</div>
+
+<div class="hud">
+  <button class="nav-btn" id="prev" aria-label="まえへ">‹</button>
+  <button class="nav-btn" id="next" aria-label="つぎへ">›</button>
+  <span class="title-mini">わたしのふるさと タインホア（ベトナム）</span>
+  <div class="dots" id="dots"></div>
+  <span class="counter" id="counter">1 / 6</span>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var i = 0;
+
+  slides.forEach(function(_, n){
+    var b = document.createElement('button');
+    b.className = 'dot' + (n === 0 ? ' on' : '');
+    b.setAttribute('aria-label', (n+1) + '枚目');
+    b.addEventListener('click', function(){ go(n); });
+    dotsBox.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+
+  function go(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){ s.classList.toggle('active', k === i); });
+    dots.forEach(function(d, k){ d.classList.toggle('on', k === i); });
+    counter.textContent = (i+1) + ' / ' + slides.length;
+    progress.style.width = ((i+1) / slides.length * 100) + '%';
+    prev.disabled = (i === 0);
+    next.disabled = (i === slides.length - 1);
+    if (history.replaceState) history.replaceState(null, '', '#' + (i+1));
+  }
+
+  prev.addEventListener('click', function(){ go(i-1); });
+  next.addEventListener('click', function(){ go(i+1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i+1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i-1); }
+    else if (e.key === 'Home') { go(0); }
+    else if (e.key === 'End') { go(slides.length - 1); }
+  });
+
+  var x0 = null;
+  document.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 60) go(dx < 0 ? i+1 : i-1);
+    x0 = null;
+  }, {passive:true});
+
+  var start = parseInt((location.hash || '').replace('#',''), 10);
+  go(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
