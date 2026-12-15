@@ -127,7 +127,7 @@
   .map-card{display:flex;flex-direction:column;align-items:center;gap:8px}
   .map-real{position:relative;line-height:0}
   .map-real img{
-    height:clamp(230px,44vh,450px);width:auto;max-width:100%;display:block;
+    height:clamp(240px,54vh,560px);width:auto;max-width:100%;display:block;
     background:#fff;border-radius:16px;box-shadow:0 10px 26px rgba(23,50,77,.16);
     border:3px solid rgba(23,50,77,.08);
   }
@@ -211,6 +211,26 @@
   .food .jp{font-size:clamp(17px,2.1vw,27px);font-weight:900;color:var(--red-dark)}
   .food .vn{font-size:clamp(12px,1.4vw,16px);font-weight:700;color:var(--sea-deep);letter-spacing:.04em}
   .food .desc{font-size:clamp(14px,1.7vw,21px);font-weight:700;color:var(--ink-soft);line-height:1.6}
+
+  /* ---------- bigger photos (slides 4 & 5) ---------- */
+  .beach .inner{height:100%}
+  .beach .grid-2{grid-template-columns:1.28fr .72fr;flex:1 1 auto;min-height:0}
+  .beach ul.bullets{gap:clamp(8px,1.3vh,14px);justify-content:center}
+  .beach ul.bullets li{
+    font-size:clamp(14px,min(1.8vw,3.2vh),25px);
+    padding:.45em .8em .45em 1.6em;line-height:1.65;
+  }
+  .food-slide .inner{gap:clamp(10px,1.9vh,22px)}
+  .food-slide .foods{gap:clamp(10px,1.6vw,18px)}
+  .food-slide .food{padding:clamp(10px,1.4vw,18px);gap:.35em}
+  .food-slide .food .food-img{aspect-ratio:4/3;margin-bottom:.1em}
+  .food-slide .food .jp{font-size:clamp(16px,1.9vw,25px)}
+  .food-slide .food .desc{font-size:clamp(13px,1.45vw,19px);line-height:1.5}
+  .food-slide ul.bullets{gap:clamp(6px,1.1vh,12px)}
+  .food-slide ul.bullets li{
+    font-size:clamp(15px,min(1.75vw,3vh),24px);
+    padding:.4em .8em .4em 1.6em;line-height:1.65;
+  }
 
   /* ---------- closing ---------- */
   .slide.closing{background:linear-gradient(160deg,#0FB5D6 0%,#0A7FA8 55%,#0A5E7E 100%);color:#fff}
@@ -469,7 +489,7 @@
   </section>
 
   <!-- 5. ごちそう -->
-  <section class="slide">
+  <section class="slide food-slide">
     <div class="inner">
       <div class="head"><div class="num">4</div><h2>タインホアの <span>おいしい</span> ごちそう</h2></div>
       <div class="rule"></div>
