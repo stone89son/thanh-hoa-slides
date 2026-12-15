@@ -124,10 +124,13 @@
   ul.bullets li b{color:var(--red-dark)}
 
   /* ---------- map ---------- */
-  .map-card{display:flex;flex-direction:column;align-items:center;gap:8px}
-  .map-real{position:relative;line-height:0}
+  .map-slide .inner{height:100%}
+  .map-slide .grid-2{flex:1 1 auto;min-height:0}
+  .map-card{display:flex;flex-direction:column;align-items:center;gap:8px;align-self:stretch;min-height:0}
+  .map-fit{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+  .map-real{position:relative;line-height:0;height:100%}
   .map-real img{
-    height:clamp(240px,54vh,560px);width:auto;max-width:100%;display:block;
+    height:100%;width:auto;max-width:100%;display:block;
     background:#fff;border-radius:16px;box-shadow:0 10px 26px rgba(23,50,77,.16);
     border:3px solid rgba(23,50,77,.08);
   }
@@ -212,7 +215,7 @@
   .food .vn{font-size:clamp(12px,1.4vw,16px);font-weight:700;color:var(--sea-deep);letter-spacing:.04em}
   .food .desc{font-size:clamp(14px,1.7vw,21px);font-weight:700;color:var(--ink-soft);line-height:1.6}
 
-  /* ---------- bigger photos (slides 4 & 5) ---------- */
+  /* ---------- beach & dish slides (big photo) ---------- */
   .beach .inner{height:100%}
   .beach .grid-2{grid-template-columns:1.28fr .72fr;flex:1 1 auto;min-height:0}
   .beach ul.bullets{gap:clamp(8px,1.3vh,14px);justify-content:center}
@@ -220,16 +223,29 @@
     font-size:clamp(14px,min(1.8vw,3.2vh),25px);
     padding:.45em .8em .45em 1.6em;line-height:1.65;
   }
-  .food-slide .inner{gap:clamp(10px,1.9vh,22px)}
-  .food-slide .foods{gap:clamp(10px,1.6vw,18px)}
-  .food-slide .food{padding:clamp(10px,1.4vw,18px);gap:.35em}
-  .food-slide .food .food-img{aspect-ratio:4/3;margin-bottom:.1em}
-  .food-slide .food .jp{font-size:clamp(16px,1.9vw,25px)}
-  .food-slide .food .desc{font-size:clamp(13px,1.45vw,19px);line-height:1.5}
-  .food-slide ul.bullets{gap:clamp(6px,1.1vh,12px)}
-  .food-slide ul.bullets li{
-    font-size:clamp(15px,min(1.75vw,3vh),24px);
-    padding:.4em .8em .4em 1.6em;line-height:1.65;
+  .dish-slide{background:linear-gradient(180deg,#EAF8FD 0%,#DFF3FB 55%,#FFF6E4 100%)}
+  .dish-slide .inner{height:100%}
+  .dish-slide .grid-2{grid-template-columns:1.25fr .75fr;flex:1 1 auto;min-height:0}
+  .dish-slide .photo img{object-position:center 55%}
+  .dish-count{
+    font-size:clamp(13px,1.6vw,20px);font-weight:900;color:#fff;
+    background:var(--sea-deep);padding:.3em .85em;border-radius:999px;white-space:nowrap;
+  }
+  .dish-info{
+    display:flex;flex-direction:column;justify-content:center;
+    gap:clamp(8px,1.4vh,16px);min-height:0;
+  }
+  .dish-name{
+    font-size:clamp(26px,min(3.4vw,5.8vh),50px);font-weight:900;
+    color:var(--red-dark);line-height:1.15;word-break:keep-all;
+  }
+  .dish-vn{
+    font-size:clamp(16px,min(2vw,3.4vh),28px);font-weight:700;
+    color:var(--sea-deep);letter-spacing:.04em;margin-top:-.35em;
+  }
+  .dish-desc{
+    font-size:clamp(17px,min(2vw,3.4vh),28px);line-height:1.7;
+    font-weight:700;color:var(--ink-soft);
   }
 
   /* ---------- closing ---------- */
@@ -300,7 +316,7 @@
   </section>
 
   <!-- 2. 場所 -->
-  <section class="slide">
+  <section class="slide map-slide">
     <div class="inner">
       <div class="head"><div class="num">1</div><h2>タインホアは <span>どこに</span> あるの？</h2></div>
       <div class="rule"></div>
@@ -311,12 +327,14 @@
           <li>日本から行くと、<b>およそ 10時間</b> かかります。</li>
         </ul>
         <div class="card map-card">
-          <div class="map-real">
-            <img src="assets/vietnam-map.svg" alt="ベトナムの地図。中央ぶの 赤い ところが タインホアみょうけん">
-            <span class="m-dot m-dot-hanoi"></span>
-            <span class="m-lbl m-lbl-hanoi">ハノイ<em>首都</em></span>
-            <span class="m-dot m-dot-th"></span>
-            <span class="m-lbl m-lbl-th">タインホア</span>
+          <div class="map-fit">
+            <div class="map-real">
+              <img src="assets/vietnam-map.svg" alt="ベトナムの地図。中央ぶの 赤い ところが タインホアみょうけん">
+              <span class="m-dot m-dot-hanoi"></span>
+              <span class="m-lbl m-lbl-hanoi">ハノイ<em>首都</em></span>
+              <span class="m-dot m-dot-th"></span>
+              <span class="m-lbl m-lbl-th">タインホア</span>
+            </div>
           </div>
           <div class="map-caption">赤（あか）の ところが <b>タインホアみょうけん</b> です</div>
         </div>
@@ -488,35 +506,69 @@
     </div>
   </section>
 
-  <!-- 5. ごちそう -->
-  <section class="slide food-slide">
+  <!-- 5. ごちそう 1：ネムチュア -->
+  <section class="slide dish-slide">
     <div class="inner">
-      <div class="head"><div class="num">4</div><h2>タインホアの <span>おいしい</span> ごちそう</h2></div>
+      <div class="head"><div class="num">4</div><h2>タインホアの <span>おいしい</span> ごちそう</h2><span class="dish-count">1 ／ 3</span></div>
       <div class="rule"></div>
-      <div class="foods">
-        <div class="food">
-          <img class="food-img" src="assets/food-nem-chua.jpg" alt="ネムチュア。葉っぱで くるんだ 豚肉の たべもの">
-          <div class="jp">ネムチュア</div>
-          <div class="vn">Nem chua</div>
-          <div class="desc">お葉っぱで くるんだ、酸っぱくて おいしい 豚肉の たべもの。</div>
+      <div class="grid-2">
+        <div class="photo">
+          <img src="assets/food-nem-chua.jpg" alt="ネムチュア。葉っぱで くるんだ 豚肉の たべもの">
+          <span class="badge">Nem chua</span>
+          <span class="tag">ネムチュア</span>
         </div>
-        <div class="food">
-          <img class="food-img" src="assets/food-banh-gai.webp" alt="バンガイ。黒い おもち">
-          <div class="jp">バンガイ おもち</div>
-          <div class="vn">Bánh gai</div>
-          <div class="desc">黒い おもちに あんこが 入った、ふわふわの 甘い おやつ。</div>
-        </div>
-        <div class="food">
-          <img class="food-img" src="assets/food-banh-cuon.jpg" alt="バンクオン。ふわふわの おもち">
-          <div class="jp">バンクオン</div>
-          <div class="vn">Bánh cuốn</div>
-          <div class="desc">あさごはんの おもち。豚肉・きくらげ・いためた たまねぎが 入っています。</div>
+        <div class="dish-info">
+          <div class="dish-name">ネムチュア</div>
+          <div class="dish-vn">Nem chua</div>
+          <p class="dish-desc">お葉っぱで くるんだ、酸っぱくて おいしい 豚肉の たべもの。</p>
+          <ul class="bullets">
+            <li>どの お食べものも、<b>「新鮮（しんせんな）」</b>と <b>「さっぱり」</b>が キモです。</li>
+          </ul>
         </div>
       </div>
-      <ul class="bullets">
-        <li>どの お食べものも、<b>「新鮮（しんせんな）」</b>と <b>「さっぱり」</b>が キモです。</li>
-        <li>あさの マーケットで、<b>できたて</b>を たべるのが いちばん おいしい らしいです！</li>
-      </ul>
+    </div>
+  </section>
+
+  <!-- 6. ごちそう 2：バンガイ -->
+  <section class="slide dish-slide">
+    <div class="inner">
+      <div class="head"><div class="num">4</div><h2>タインホアの <span>おいしい</span> ごちそう</h2><span class="dish-count">2 ／ 3</span></div>
+      <div class="rule"></div>
+      <div class="grid-2">
+        <div class="photo">
+          <img src="assets/food-banh-gai.webp" alt="バンガイ。黒い おもち">
+          <span class="badge">Bánh gai</span>
+          <span class="tag">バンガイ おもち</span>
+        </div>
+        <div class="dish-info">
+          <div class="dish-name">バンガイ おもち</div>
+          <div class="dish-vn">Bánh gai</div>
+          <p class="dish-desc">黒い おもちに あんこが 入った、ふわふわの 甘い おやつ。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ごちそう 3：バンクオン -->
+  <section class="slide dish-slide">
+    <div class="inner">
+      <div class="head"><div class="num">4</div><h2>タインホアの <span>おいしい</span> ごちそう</h2><span class="dish-count">3 ／ 3</span></div>
+      <div class="rule"></div>
+      <div class="grid-2">
+        <div class="photo">
+          <img src="assets/food-banh-cuon.jpg" alt="バンクオン。ふわふわの おもち">
+          <span class="badge">Bánh cuốn</span>
+          <span class="tag">バンクオン</span>
+        </div>
+        <div class="dish-info">
+          <div class="dish-name">バンクオン</div>
+          <div class="dish-vn">Bánh cuốn</div>
+          <p class="dish-desc">あさごはんの おもち。豚肉・きくらげ・いためた たまねぎが 入っています。</p>
+          <ul class="bullets">
+            <li>あさの マーケットで、<b>できたて</b>を たべるのが いちばん おいしい らしいです！</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -548,7 +600,7 @@
   <button class="nav-btn" id="next" aria-label="つぎへ">›</button>
   <span class="title-mini">わたしのふるさと タインホア（ベトナム）</span>
   <div class="dots" id="dots"></div>
-  <span class="counter" id="counter">1 / 6</span>
+  <span class="counter" id="counter">1 / 8</span>
 </div>
 
 <script>
